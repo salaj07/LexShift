@@ -5,6 +5,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
+import heroImg from "../../assets/hero.png";
 import heroVideo from "../../assets/hf_20260206_044704_dd33cb15-c23f-4cfc-aa09-a0465d4dcb54.mp4";
 
 const Hero = () => {
@@ -14,28 +15,26 @@ const Hero = () => {
   useEffect(() => {
     if (!headlineRef.current || !ctaRef.current) return;
 
-    const headings = headlineRef.current.querySelectorAll("h1");
+    const headings = headlineRef.current.querySelectorAll(".hero-line");
 
-    gsap.set(headings, { opacity: 0, y: 80 });
-    gsap.set(ctaRef.current, { opacity: 0, scale: 0.9 });
+    gsap.set(headings, { y: 24 });
+    gsap.set(ctaRef.current, { scale: 0.96 });
 
     const tl = gsap.timeline();
 
     tl.to(headings, {
       y: 0,
-      opacity: 1,
-      duration: 1.2,
-      stagger: 0.15,
+      duration: 0.9,
+      stagger: 0.1,
       ease: "power4.out",
     }).to(
       ctaRef.current,
       {
         scale: 1,
-        opacity: 1,
-        duration: 0.8,
+        duration: 0.6,
         ease: "back.out(1.5)",
       },
-      "-=0.6",
+      "-=0.5",
     );
   }, []);
 
@@ -58,6 +57,8 @@ const Hero = () => {
           loop
           muted
           playsInline
+          preload="metadata"
+          poster={heroImg}
           className="w-full h-full object-cover filter brightness-[0.35]"
         >
           <source src={heroVideo} type="video/mp4" />
@@ -68,9 +69,9 @@ const Hero = () => {
       {/* Hero Content (Foreground) */}
       <div className="relative z-20 flex flex-col items-start max-w-7xl mx-auto w-full group">
         {/* Platform Integrity Badge (Filling Empty Space) */}
-        <div className="mb-12 flex items-center gap-4 py-2 px-4 rounded-full border border-white/5 bg-white/5 backdrop-blur-md">
+        <div className="mb-12 flex items-center gap-4 py-2 px-4 rounded-full border border-white/10 bg-white/5 backdrop-blur-md">
           <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-          <span className="font-rubik text-[9px] font-black uppercase tracking-[0.3em] text-white/40">
+          <span className="font-rubik text-[9px] font-black uppercase tracking-[0.3em] text-white/75">
             System Live: IPC ➔ BNS Sync Active
           </span>
         </div>
@@ -80,34 +81,36 @@ const Hero = () => {
             AI-POWERED LEGAL EVOLUTION
           </span>
 
-          <div className="leading-none">
-            <h1 className="font-[interTight-Black] text-[clamp(3rem,8vw,7.5rem)] uppercase text-white tracking-[-1px] drop-shadow-2xl mb-1 md:-mb-4 lg:-mb-5">
+          <h1 className="leading-none">
+            <span className="hero-line block font-[interTight-Black] text-[clamp(3rem,8vw,7.5rem)] uppercase text-white tracking-[-1px] drop-shadow-2xl mb-1 md:-mb-4 lg:-mb-5">
               IPC TO BNS
-            </h1>
+            </span>
 
-            <h1 className="font-[interTight-Black] text-[clamp(3rem,8vw,7.5rem)] uppercase text-white tracking-[-1px] drop-shadow-2xl mb-1 md:-mb-4 lg:-mb-5">
+            <span className="hero-line block font-[interTight-Black] text-[clamp(3rem,8vw,7.5rem)] uppercase text-white tracking-[-1px] drop-shadow-2xl mb-1 md:-mb-4 lg:-mb-5">
               EVOLUTION
-            </h1>
+            </span>
 
-            <h1 className="font-[interTight-Black] text-[clamp(3rem,8vw,7.5rem)] uppercase text-white tracking-[-1px] drop-shadow-2xl">
+            <span className="hero-line block font-[interTight-Black] text-[clamp(3rem,8vw,7.5rem)] uppercase text-white tracking-[-1px] drop-shadow-2xl">
               MAPPED.
-            </h1>
-          </div>
+            </span>
+          </h1>
         </div>
 
         <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-12 items-end w-full">
           <div className="space-y-8">
-            <p className="font-inter text-sm md:text-lg text-onSurface/50 max-w-lg leading-relaxed tracking-wide">
+            <p className="font-inter text-sm md:text-lg text-onSurface/80 max-w-lg leading-relaxed tracking-wide">
               Automatically convert historical legal documents into the new
               Bharatiya Nyaya Sanhita (BNS) framework with context-aware AI
               precision and zero-trust privacy.
             </p>
 
             {/* CTA Button Scroll to Engine */}
-            <div
+            <button
+              type="button"
               ref={ctaRef}
               onClick={scrollToEngine}
-              className="transition-transform hover:scale-105 active:scale-95 cursor-pointer inline-block"
+              aria-label="Start Converting"
+              className="transition-transform hover:scale-105 active:scale-95 cursor-pointer inline-block bg-transparent border-0 p-0"
             >
               <svg
                 width="clamp(160px, 50vw, 240px)"
@@ -131,7 +134,7 @@ const Hero = () => {
                   Start Converting
                 </text>
               </svg>
-            </div>
+            </button>
           </div>
 
           {/* Hero Secondary Info (Filling Empty Space) */}

@@ -5,7 +5,7 @@ const { JsonOutputParser } = require('@langchain/core/output_parsers');
 const logger = require('../utils/logger');
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-const geminiModel = genAI.getGenerativeModel({ model: 'gemini-3.1-flash-lite-preview' });
+const geminiModel = genAI.getGenerativeModel({ model: 'gemini-flash-lite-latest' });
 
 const CHAR_THRESHOLD = 15000;
 const CHUNK_SIZE = 6000;
@@ -172,7 +172,7 @@ const restoreNames = (text, mapping) => {
 
 const extractTextFromScannedPDF = async (pdfBuffer) => {
   logger.debug('Using Gemini Vision for scanned PDF...');
-  const visionModel = genAI.getGenerativeModel({ model: 'gemini-3.1-flash-lite-preview' });
+  const visionModel = genAI.getGenerativeModel({ model: 'gemini-flash-lite-latest' });
 
   const result = await visionModel.generateContent([
     {

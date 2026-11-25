@@ -12,9 +12,10 @@ const {
   forgotPassword,
   resetPassword,
   getMe,
-  logout
-} = require('../controller/auth.controller');
+  logout,
 
+} = require('../controller/auth.controller');
+const { sendOTP } = require('../services/email.service');
 const router = express.Router();
 
 //////////////////////////////////////////////////////////////////

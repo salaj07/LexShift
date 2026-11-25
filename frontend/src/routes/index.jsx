@@ -6,17 +6,37 @@
  * Auth pages are nested under AuthLayout (no Navbar, no Footer).
  */
 
-import { createBrowserRouter } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { createBrowserRouter, Link } from 'react-router-dom';
 import MainLayout from '../layouts/MainLayout';
 import Home from '../features/home/Home';
 
-// Auth feature
-import AuthLayout from '../features/auth/AuthLayout';
-import LoginPage from '../features/auth/LoginPage';
-import RegisterPage from '../features/auth/RegisterPage';
-import VerifyOtpPage from '../features/auth/VerifyOtpPage';
-import ForgotPasswordPage from '../features/auth/ForgotPasswordPage';
-import ResetPasswordPage from '../features/auth/ResetPasswordPage';
+// Auth feature (lazy-loaded to reduce initial bundle size)
+const AuthLayout = lazy(() => import('../features/auth/AuthLayout'));
+const LoginPage = lazy(() => import('../features/auth/LoginPage'));
+const RegisterPage = lazy(() => import('../features/auth/RegisterPage'));
+const VerifyOtpPage = lazy(() => import('../features/auth/VerifyOtpPage'));
+const ForgotPasswordPage = lazy(() => import('../features/auth/ForgotPasswordPage'));
+const ResetPasswordPage = lazy(() => import('../features/auth/ResetPasswordPage'));
+
+const withSuspense = (Component) => (
+  <Suspense fallback={<div className="min-h-screen bg-background" />}>
+    <Component />
+  </Suspense>
+);
+
+const NotFoundPage = () => (
+  <div className="min-h-screen bg-background text-white flex flex-col items-center justify-center px-6 text-center">
+    <h1 className="text-4xl font-bold mb-3">404 — Page Not Found</h1>
+    <p className="text-white/70 mb-6">The page you requested does not exist.</p>
+    <Link
+      to="/"
+      className="px-5 py-2.5 rounded-lg bg-primary text-white font-semibold hover:opacity-90 transition"
+    >
+      Back to Home
+    </Link>
+  </div>
+);
 
 const router = createBrowserRouter([
   // ─── Main App (with Navbar) ────────────────────────────────────
@@ -33,14 +53,20 @@ const router = createBrowserRouter([
 
   // ─── Auth Pages (no Navbar, dark glass layout) ─────────────────
   {
-    element: <AuthLayout />,
+    element: withSuspense(AuthLayout),
     children: [
-      { path: '/login', element: <LoginPage /> },
-      { path: '/register', element: <RegisterPage /> },
-      { path: '/verify-otp', element: <VerifyOtpPage /> },
-      { path: '/forgot-password', element: <ForgotPasswordPage /> },
-      { path: '/reset-password', element: <ResetPasswordPage /> },
+      { path: '/login', element: withSuspense(LoginPage) },
+      { path: '/register', element: withSuspense(RegisterPage) },
+      { path: '/verify-otp', element: withSuspense(VerifyOtpPage) },
+      { path: '/forgot-password', element: withSuspense(ForgotPasswordPage) },
+      { path: '/reset-password', element: withSuspense(ResetPasswordPage) },
     ],
+  },
+
+  // ─── Fallback 404 ──────────────────────────────────────────────
+  {
+    path: '*',
+    element: <NotFoundPage />,
   },
 ]);
 

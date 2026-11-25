@@ -125,6 +125,7 @@ async function googleAuthCallback(req, res) {
     const user = req.user;
 
     const otp = generateOTP();
+    
     const hashedOtp = await bcrypt.hash(otp, 10);
 
     user.otp = hashedOtp;
@@ -135,6 +136,7 @@ async function googleAuthCallback(req, res) {
 
     try {
       await sendOTP(user.email, otp);
+      
     } catch (err) {
       logger.warn(`OTP email delivery failed for ${user.email}: ${err.message}`);
     }
@@ -341,6 +343,8 @@ async function logout(req, res) {
 }
 
 //////////////////////////////////////////////////////////////////
+
+
 
 module.exports = {
   register,

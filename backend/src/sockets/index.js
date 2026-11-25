@@ -92,7 +92,7 @@ const initializeSockets = (httpServer) => {
       io.to(userId).emit('progressUpdate', { docId, status });
 
       logger.info(`progressUpdate emitted → userId: ${userId} | status: ${status}`);
-    } catch (err) {
+    } catch (err) { 
       logger.error(`Error parsing progress message: ${err.message}`);
     }
   });
