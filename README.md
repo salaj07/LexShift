@@ -21,7 +21,7 @@ The BNS replaced the IPC on 1 July 2024, but older FIRs, charge sheets and judgm
 - **FIR layout**: the result is formatted as HTML and rendered to an A4 PDF with Puppeteer.
 - **Background processing**: uploads return straight away while a BullMQ worker does the conversion.
 - **Live progress**: each stage is sent to the browser over Socket.IO.
-- **Sign-in** with email and password or Google, with a one-time code sent by email.
+- **Sign-in** with email and password or Google, with a one-time code emailed for new accounts and each Google sign-in.
 
 ## How it works
 

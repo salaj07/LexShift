@@ -100,7 +100,7 @@ const BentoGrid = () => {
     },
     {
       title: "ACCOUNT ACCESS",
-      desc: "Password or Google sign-in with an emailed one-time code. Passwords are hashed.",
+      desc: "Password or Google sign-in. New accounts and Google sign-ins need an emailed code.",
       detail: "HTTPONLY COOKIES",
       icon: <Lock className="w-6 h-6 text-primary" />,
       className: "md:col-span-1 md:row-span-2 bg-primary/5",
