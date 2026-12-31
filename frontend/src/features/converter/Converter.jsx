@@ -6,7 +6,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Upload, ShieldCheck, Zap, Cog, FileText, Download, CheckCircle2, Lock, AlertCircle } from 'lucide-react';
+import { Upload, Zap, Cog, FileText, Download, CheckCircle2, Lock, AlertCircle } from 'lucide-react';
 import useAuthStore from '../auth/store/authStore';
 import { uploadDocument, downloadConvertedPDF } from './api/converterApi';
 import useConverterSocket from './hooks/useConverterSocket';
@@ -14,11 +14,11 @@ import useConverterSocket from './hooks/useConverterSocket';
 
 const STATUS_MAP = {
   Extracting:  { progress: 15, cap: 24,  step: 0, log: '🔍 Extracting text from PDF...' },
-  Scrubbing:   { progress: 30, cap: 44,  step: 1, log: '🛡️ Scrubbing PII — masking sensitive names...' },
-  Converting:  { progress: 50, cap: 64,  step: 2, log: '🤖 AI mapping IPC → BNS sections...' },
-  Generating:  { progress: 70, cap: 84,  step: 3, log: '📝 Generating official BNS PDF...' },
+  Scrubbing:   { progress: 30, cap: 44,  step: 1, log: '📋 Preparing extracted text...' },
+  Converting:  { progress: 50, cap: 64,  step: 2, log: '🤖 Google Gemini mapping IPC → BNS sections...' },
+  Generating:  { progress: 70, cap: 84,  step: 3, log: '📝 Generating BNS PDF...' },
   Uploading:   { progress: 88, cap: 96,  step: 3, log: '☁️ Uploading converted document...' },
-  Completed:   { progress: 100, cap: 100, step: 4, log: '✅ Conversion complete. Ready for download.' },
+  Completed:   { progress: 100, cap: 100, step: 4, log: '✅ Conversion complete. Review it before use.' },
   Failed:      { progress: 0,  cap: 0,   step: 0, log: '❌ Conversion failed. Please try again.' },
 };
 
@@ -43,7 +43,7 @@ const Converter = () => {
   // Pipeline steps shown in the tracker UI
   const steps = [
     { label: 'Upload',   icon: <Upload className="w-4 h-4" /> },
-    { label: 'PII Scrub', icon: <ShieldCheck className="w-4 h-4" /> },
+    { label: 'Prepare',  icon: <FileText className="w-4 h-4" /> },
     { label: 'AI Map',   icon: <Zap className="w-4 h-4" /> },
     { label: 'Finalize', icon: <Cog className="w-4 h-4" /> },
     { label: 'Download', icon: <Download className="w-4 h-4" /> },
@@ -123,7 +123,7 @@ const Converter = () => {
     connectSocket(userId);
 
     try {
-      addLog('🔒 Establishing secure connection...');
+      addLog('📤 Uploading your document...');
       const res = await uploadDocument(file);
       const newDocId = res.data.docId;
 
@@ -185,7 +185,7 @@ const Converter = () => {
               The Engine.
             </h2>
             <p className="font-inter text-base text-onSurface/40 max-w-lg">
-              Engineered for absolute legal accuracy with a zero-trust privacy architecture.
+              IPC to BNS conversion by Google Gemini, ready for your legal review.
             </p>
           </div>
 
@@ -229,10 +229,10 @@ const Converter = () => {
                       </div>
                       <div className="space-y-4">
                         <h3 className="font-rubik text-2xl font-black text-white uppercase tracking-widest">
-                          Drag Your Case File
+                          Select Your Case File
                         </h3>
                         <p className="font-inter text-sm text-onSurface/30 max-w-xs leading-relaxed">
-                          Upload a PDF to convert IPC sections to BNS.
+                          Your PDF is sent to Google Gemini and stored in AWS S3. Have a lawyer review the result.
                         </p>
                         {error && (
                           <p className="text-red-400 text-xs font-inter flex items-center gap-2 justify-center">
@@ -299,7 +299,7 @@ const Converter = () => {
                     />
                   </div>
                   <div className="flex justify-between items-center text-[10px] font-rubik font-black uppercase tracking-widest text-white/20">
-                    <span>SECURE PROCESSOR ACTIVE</span>
+                    <span>PROCESSING DOCUMENT</span>
                     <span className="text-primary">{Math.floor(displayProgress)}%</span>
                   </div>
 
@@ -325,7 +325,7 @@ const Converter = () => {
                       Conversion Complete
                     </h3>
                     <p className="font-inter text-sm text-onSurface/30 max-w-xs leading-relaxed mx-auto">
-                      Your IPC to BNS document has been converted. Download your PDF below.
+                      Your document has been converted. Download the PDF and have it legally reviewed.
                     </p>
                   </div>
                   <div className="flex gap-4 justify-center flex-wrap">
@@ -380,10 +380,10 @@ const Converter = () => {
             </h4>
             <div className="space-y-6">
               {[
-                { label: 'PII Scrub Mode', value: 'Strict Anonymization' },
-                { label: 'AI Confidence', value: '99.9% Context-Safe' },
-                { label: 'Law Framework', value: 'IPC ➔ BNS (V1.2)' },
-                { label: 'Server Load', value: 'Async Redis Active' },
+                { label: 'AI Provider', value: 'Google Gemini' },
+                { label: 'Output Check', value: 'Legal Review Needed' },
+                { label: 'Law Framework', value: 'IPC ➔ BNS' },
+                { label: 'Job Queue', value: 'BullMQ + Redis' },
               ].map((metric, i) => (
                 <div key={i} className="flex justify-between items-center border-b border-white/5 pb-4">
                   <span className="text-[10px] font-rubik font-black uppercase tracking-widest text-white/30">
@@ -397,7 +397,7 @@ const Converter = () => {
             </div>
             <div className="pt-8 opacity-20 hover:opacity-100 transition-opacity">
               <p className="text-[10px] text-white/40 uppercase tracking-widest leading-relaxed italic">
-                &quot;Every document processed is immediately scrubbed using our proprietary NER Shield before AI analysis.&quot;
+                Names are sent to Google Gemini with the rest of the text. Uploaded PDFs are not deleted automatically.
               </p>
             </div>
           </div>
