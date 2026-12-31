@@ -17,6 +17,8 @@
 
 const { Server } = require('socket.io');
 const Redis = require('ioredis');
+const cookieParser = require('cookie-parser');
+const jwt = require('jsonwebtoken');
 const logger = require('../utils/logger');
 
 // We'll store the io instance so it can be imported by other files if needed
@@ -43,26 +45,46 @@ const createRedisSubscriber = () => {
 // Called from server.js — receives the HTTP server instance and attaches socket.io to it.
 const initializeSockets = (httpServer) => {
   // Create socket.io server, allow connections from the frontend dev server
+  const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
   io = new Server(httpServer, {
     cors: {
       // Must use exact origin (not *) when credentials:true
       // because browsers block wildcard origin with credentialed requests
-      origin: process.env.CLIENT_URL || 'http://localhost:5173',
+      origin: clientUrl,
       credentials: true,
     },
+    // CORS does not cover WebSocket, and in production the login cookie is sent
+    // cross-site (sameSite 'none'), so refuse handshakes from other web origins.
+    // Non-browser clients send no Origin and still need a valid token.
+    allowRequest: (req, callback) => {
+      callback(null, !req.headers.origin || req.headers.origin === clientUrl);
+    },
+  });
+
+  // ── Authentication ────────────────────────────────────────────────────────
+  // Same httpOnly `token` cookie as the REST API. Engine middleware runs on
+  // polling requests and on the WebSocket upgrade request.
+  io.engine.use(cookieParser());
+  io.use((socket, next) => {
+    try {
+      const { id } = jwt.verify(socket.request.cookies.token, process.env.JWT_SECRET);
+      if (!id) throw new Error('token has no user id');
+      socket.data.userId = String(id);
+      next();
+    } catch (error) {
+      logger.warn(`Socket auth failed: ${error.message}`);
+      next(new Error('Unauthorized'));
+    }
   });
 
   // ── Client Connection Handler ─────────────────────────────────────────────
   io.on('connection', (socket) => {
     logger.info(`Socket connected: ${socket.id}`);
 
-    // When a user logs in on the frontend, they emit 'joinRoom' with their userId.
-    // We put them in a private room named after their userId.
-    // This way we can send updates ONLY to that specific user.
-    socket.on('joinRoom', (userId) => {
-      socket.join(userId);
-      logger.info(`User ${userId} joined private room`);
-    });
+    // Each user gets a private room named after their verified user ID, so
+    // updates reach ONLY that user. Clients cannot choose which room they join.
+    socket.join(socket.data.userId);
+    logger.info(`User ${socket.data.userId} joined private room`);
 
     // Log when user disconnects
     socket.on('disconnect', () => {

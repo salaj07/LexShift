@@ -30,25 +30,22 @@ const useConverterSocket = (onProgress) => {
   });
 
   /**
-   * Connect to socket and join the user's private room.
+   * Connect to the socket. The server reads the login cookie and puts this
+   * connection in the signed-in user's private room.
    * Safe to call multiple times — skips if already connected.
-   * @param {string} userId
+   * @param {string} userId - only used to skip connecting when signed out
    */
   const connect = (userId) => {
     if (!userId) return;
     if (socketRef.current?.connected) return; // already connected
 
     socketRef.current = io('http://localhost:3000', {
+      withCredentials: true, // send the httpOnly JWT cookie
       // Start with HTTP polling (always works), auto-upgrade to WebSocket
       transports: ['polling', 'websocket'],
       reconnection: true,
       reconnectionAttempts: 5,
       reconnectionDelay: 1000,
-    });
-
-    socketRef.current.on('connect', () => {
-      // Join private room so we only receive updates for THIS user's jobs
-      socketRef.current.emit('joinRoom', userId);
     });
 
     socketRef.current.on('progressUpdate', ({ docId, status }) => {
