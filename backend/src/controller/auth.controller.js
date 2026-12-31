@@ -1,12 +1,17 @@
+const { randomInt } = require('crypto');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/user.model');
 const { sendOTP } = require('../services/email.service');
 const logger = require('../utils/logger');
 
+// Reset codes that may be tried per account before the current code runs out.
+// The rate limits are per IP, so they do not stop guesses from many addresses.
+const MAX_RESET_TRIES = 5;
+
 // 🔹 Generate OTP
 function generateOTP() {
-  return Math.floor(100000 + Math.random() * 900000).toString();
+  return randomInt(100000, 1000000).toString();
 }
 
 //////////////////////////////////////////////////////////////////
@@ -216,6 +221,10 @@ async function forgotPassword(req, res) {
   try {
     const { email } = req.body;
 
+    if (typeof email !== 'string') {
+      return res.status(400).json({ error: 'Email is required' });
+    }
+
     const user = await User.findOne({ email });
 
     if (!user) {
@@ -226,13 +235,23 @@ async function forgotPassword(req, res) {
       return res.status(400).json({ error: 'Use Google login' });
     }
 
+    // Asking for a new code while one is valid does not give more tries
+    const tries = user.resetOtpExpiry > Date.now() ? user.resetOtpTries : 0;
+    if (tries >= MAX_RESET_TRIES) {
+      return res.status(429).json({ error: 'Too many wrong codes. Try again in 5 minutes.' });
+    }
+
     const otp = generateOTP();
     const hashedOtp = await bcrypt.hash(otp, 10);
 
-    user.resetOtp = hashedOtp;
-    user.resetOtpExpiry = Date.now() + 5 * 60 * 1000;
-
-    await user.save();
+    // Matching the values read above means parallel requests cannot clear the count
+    const { modifiedCount } = await User.updateOne(
+      { _id: user._id, resetOtp: user.resetOtp ?? null, resetOtpTries: user.resetOtpTries ?? null },
+      { $set: { resetOtp: hashedOtp, resetOtpExpiry: Date.now() + 5 * 60 * 1000, resetOtpTries: tries } }
+    );
+    if (!modifiedCount) {
+      return res.status(429).json({ error: 'A code was just sent. Check your email.' });
+    }
 
     try {
       await sendOTP(user.email, otp);
@@ -256,6 +275,14 @@ async function resetPassword(req, res) {
   try {
     const { email, otp, newPassword } = req.body;
 
+    if (![email, otp, newPassword].every((value) => typeof value === 'string')) {
+      return res.status(400).json({ error: 'Email, OTP and new password are required' });
+    }
+
+    if (newPassword.length < 6) {
+      return res.status(400).json({ error: 'Password must be at least 6 characters' });
+    }
+
     const user = await User.findOne({ email });
 
     if (!user) {
@@ -270,6 +297,16 @@ async function resetPassword(req, res) {
       return res.status(400).json({ error: 'OTP expired' });
     }
 
+    // Count the try before checking the code, so parallel guesses are counted too
+    const thisCode = { _id: user._id, resetOtp: user.resetOtp };
+    const counted = await User.updateOne(
+      { ...thisCode, resetOtpTries: { $lt: MAX_RESET_TRIES } },
+      { $inc: { resetOtpTries: 1 } }
+    );
+    if (!counted.modifiedCount) {
+      return res.status(429).json({ error: 'Too many wrong codes. Try again in 5 minutes.' });
+    }
+
     const isMatch = await bcrypt.compare(otp, user.resetOtp);
 
     if (!isMatch) {
@@ -278,11 +315,13 @@ async function resetPassword(req, res) {
 
     const hashedPassword = await bcrypt.hash(newPassword, 10);
 
-    user.password = hashedPassword;
-    user.resetOtp = null;
-    user.resetOtpExpiry = null;
-
-    await user.save();
+    // The emailed code also proves the address, so an unverified account can now sign in
+    const changed = await User.updateOne(thisCode, {
+      $set: { password: hashedPassword, isVerified: true, resetOtp: null, resetOtpExpiry: null, resetOtpTries: null },
+    });
+    if (!changed.modifiedCount) {
+      return res.status(400).json({ error: 'OTP already used' });
+    }
 
     res.json({
       message: 'Password reset successful'
@@ -307,7 +346,7 @@ async function getMe(req, res) {
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    const user = await User.findById(decoded.id).select('-password -otp -otpExpiry -resetOtp -resetOtpExpiry');
+    const user = await User.findById(decoded.id).select('-password -otp -otpExpiry -resetOtp -resetOtpExpiry -resetOtpTries');
 
     if (!user) {
       return res.status(401).json({ error: 'User not found' });

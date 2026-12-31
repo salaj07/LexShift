@@ -27,6 +27,15 @@ const userSchema = new mongoose.Schema({
   otpExpiry: {
     type: Date,
   },
+  resetOtp: {
+    type: String,
+  },
+  resetOtpExpiry: {
+    type: Date,
+  },
+  resetOtpTries: {
+    type: Number,
+  },
   isVerified: {
     type: Boolean,
     default: false,

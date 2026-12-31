@@ -156,7 +156,7 @@ Then open http://localhost:5173.
 | `GET` | `/google` | | Start Google sign-in |
 | `GET` | `/google/callback` | | Google redirect; emails a code |
 | `POST` | `/forgot-password` | `email` | Email a reset code |
-| `POST` | `/reset-password` | `email`, `otp`, `newPassword` | Set a new password (see Known limitations) |
+| `POST` | `/reset-password` | `email`, `otp`, `newPassword` | Set a new password, at least 6 characters |
 | `GET` | `/me` | | Get the signed-in user |
 | `POST` | `/logout` | | Clear the session cookie |
 
@@ -180,7 +180,7 @@ The server reads the login cookie when the socket connects and sends each user o
 
 - Sessions use a JWT that lasts 7 days, stored in an `httpOnly` cookie.
 - Users can only check, download and get live progress for their own documents.
-- Passwords and one-time codes are hashed with bcrypt. Codes expire after 5 minutes.
+- Passwords and one-time codes are hashed with bcrypt. Codes expire after 5 minutes, and an account gets 5 tries at a reset code.
 - Only PDF uploads are accepted, and files stream to S3 without being written to the server's disk.
 - Helmet sets security headers. Its content security policy is on only when `NODE_ENV=production`.
 
@@ -219,8 +219,8 @@ LexShift/
 
 ## Known limitations
 
-- **Password reset does not work yet.** The reset code is emailed but never saved, because the user schema has no `resetOtp` fields.
+- **Resetting a password does not sign out other devices.** They stay signed in for up to 7 days.
 - **It runs on localhost only.** The API address, the allowed CORS origin and the Google sign-in redirect are fixed in the code.
 - **Long documents can repeat some text.** Chunks overlap by up to 400 characters, and the overlap is not removed when the parts are joined.
 - **Poor scans** may not be read accurately.
-- **Automated tests cover document access only.** Run them with `npm test` in `backend/`. They need no database, Redis or AWS.
+- **Automated tests cover document access and password reset only.** Run them with `npm test` in `backend/`. They need no database, Redis or AWS.
