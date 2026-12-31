@@ -20,6 +20,8 @@ passport.use(new GoogleStrategy({
         profilePicture: profile.photos[0].value,
       });
     } else if (!user.googleId) {
+      // Nobody has proved they own this email yet, so its password may be a stranger's
+      if (!user.isVerified) user.password = undefined;
       user.googleId = profile.id;
       await user.save();
     }

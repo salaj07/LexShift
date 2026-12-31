@@ -223,4 +223,4 @@ LexShift/
 - **It runs on localhost only.** The API address, the allowed CORS origin and the Google sign-in redirect are fixed in the code.
 - **Long documents can repeat some text.** Chunks overlap by up to 400 characters, and the overlap is not removed when the parts are joined.
 - **Poor scans** may not be read accurately.
-- **Automated tests cover document access and password reset only.** Run them with `npm test` in `backend/`. They need no database, Redis or AWS.
+- **Automated tests cover document access, password reset and linking a Google account only.** Run them with `npm test` in `backend/`. They need no database, Redis or AWS.
