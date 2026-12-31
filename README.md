@@ -10,9 +10,6 @@ Converts Indian legal documents from the Indian Penal Code (IPC) to the Bharatiy
 
 The BNS replaced the IPC on 1 July 2024, but older FIRs, charge sheets and judgments still cite IPC sections. Upload one of these as a PDF and LexShift returns a new PDF with the section references converted, laid out like a CCTNS FIR form.
 
-> [!IMPORTANT]
-> The conversion is done by an AI model and is not checked against an official IPC to BNS table. Have a legal professional review the output before relying on it.
-
 ## Features
 
 - **IPC to BNS conversion** with Google Gemini.
