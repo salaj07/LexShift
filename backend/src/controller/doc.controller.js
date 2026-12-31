@@ -1,4 +1,5 @@
 const Document = require('../models/document.model');
+const { isObjectIdOrHexString } = require('mongoose');
 const { Queue } = require('bullmq');
 const { GetObjectCommand } = require('@aws-sdk/client-s3');
 const { s3 } = require('../services/storage/s3.service.storage');
@@ -51,10 +52,18 @@ const uploadDoc = async (req, res) => {
   }
 };
 
+// Matches only a document owned by the signed-in user. Someone else's ID and a
+// malformed ID both give null, so the caller answers 404 for either.
+const findOwnDoc = async (req, fields) => {
+  const { docId } = req.params;
+  if (!isObjectIdOrHexString(docId)) return null;
+  return Document.findOne({ _id: docId, userId: req.user._id }).select(fields);
+};
+
 // 📊 Poll conversion status
 const getStatus = async (req, res) => {
   try {
-    const doc = await Document.findById(req.params.docId).select('status originalName');
+    const doc = await findOwnDoc(req, 'status originalName');
 
     if (!doc) {
       return res.status(404).json({ message: 'Document not found' });
@@ -75,7 +84,7 @@ const getStatus = async (req, res) => {
 // 📥 Download converted result from S3
 const getResult = async (req, res) => {
   try {
-    const doc = await Document.findById(req.params.docId);
+    const doc = await findOwnDoc(req);
 
     if (!doc) {
       return res.status(404).json({ message: 'Document not found' });
