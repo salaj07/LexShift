@@ -72,7 +72,7 @@ const Hero = () => {
         <div className="mb-12 flex items-center gap-4 py-2 px-4 rounded-full border border-white/10 bg-white/5 backdrop-blur-md">
           <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
           <span className="font-rubik text-[9px] font-black uppercase tracking-[0.3em] text-white/75">
-            System Live: IPC ➔ BNS Sync Active
+            IPC ➔ BNS Conversion With Gemini
           </span>
         </div>
 
@@ -99,9 +99,9 @@ const Hero = () => {
         <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-12 items-end w-full">
           <div className="space-y-8">
             <p className="font-inter text-sm md:text-lg text-onSurface/80 max-w-lg leading-relaxed tracking-wide">
-              Automatically convert historical legal documents into the new
-              Bharatiya Nyaya Sanhita (BNS) framework with context-aware AI
-              precision and zero-trust privacy.
+              Your document is sent to Google Gemini, which converts its IPC
+              references to the Bharatiya Nyaya Sanhita (BNS). Have a legal
+              professional review the result.
             </p>
 
             {/* CTA Button Scroll to Engine */}
@@ -141,18 +141,18 @@ const Hero = () => {
           <div className="hidden lg:flex flex-col items-end gap-12 text-right">
             <div className="space-y-2">
               <span className="block font-rubik text-[10px] font-black text-primary uppercase tracking-widest">
-                Accuracy Standard
+                Output Check
               </span>
               <span className="block font-inter text-2xl font-black text-white/10 uppercase">
-                Legal-Grade
+                Legal Review
               </span>
             </div>
             <div className="space-y-2">
               <span className="block font-rubik text-[10px] font-black text-primary uppercase tracking-widest">
-                Privacy Model
+                AI Processing
               </span>
               <span className="block font-inter text-2xl font-black text-white/10 uppercase">
-                Zero-Retention
+                Google Gemini
               </span>
             </div>
           </div>

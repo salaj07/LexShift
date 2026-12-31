@@ -11,8 +11,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 const MarqueeTicker = () => {
   const marqueeRef = useRef(null);
   const words = [
-    "IPC TO BNS", "AI-POWERED", "PRIVACY-FIRST", "ZERO STORAGE", "LEGALLY ACCURATE",
-    "IPC TO BNS", "AI-POWERED", "PRIVACY-FIRST", "ZERO STORAGE", "LEGALLY ACCURATE"
+    "IPC TO BNS", "AI-POWERED", "SCANNED PDFS", "LIVE PROGRESS", "FIR LAYOUT",
+    "IPC TO BNS", "AI-POWERED", "SCANNED PDFS", "LIVE PROGRESS", "FIR LAYOUT"
   ];
 
   useEffect(() => {

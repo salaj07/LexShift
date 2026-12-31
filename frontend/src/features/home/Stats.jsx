@@ -64,19 +64,19 @@ const Stats = () => {
 
   const stats = [
     {
-      label: "IPC SECTIONS MAPPED",
-      value: "100%",
-      sub: "Full BNS Correlation",
+      label: "MAXIMUM PDF SIZE",
+      value: "50MB",
+      sub: "PDF Uploads Only",
     },
     {
-      label: "PRECEDENT ACCURACY",
-      value: "99.9%",
-      sub: "Context-Aware NLP",
+      label: "UPLOAD RATE LIMIT",
+      value: "10/HR",
+      sub: "Per IP Address",
     },
     {
-      label: "DAILY CASE ANALYSIS",
-      value: "24/7",
-      sub: "Global Edge Sync",
+      label: "SIGN-IN OPTIONS",
+      value: "2",
+      sub: "Password Or Google",
     },
   ];
 
