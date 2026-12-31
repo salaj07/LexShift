@@ -34,43 +34,43 @@ const Architecture = () => {
       title: "MERN STACK",
       subtitle: "The Foundation",
       features: [
-        "React for professional legal UI",
-        "Node.js & Express.js API gateway",
-        "Blazing-fast statutory research",
-        "Real-time WebSocket updates"
+        "React web interface",
+        "Node.js & Express.js API server",
+        "MongoDB document records",
+        "Real-time Socket.IO updates"
       ],
       icon: <Layers className="w-5 h-5 text-primary" />,
     },
     {
       title: "AI ENGINE",
-      subtitle: "LexShift Intelligence",
+      subtitle: "Google Gemini",
       features: [
-        "LangChain statutory orchestration",
-        "Context-sensitive IPC ➔ BNS mapping",
-        "Local PII scrubbing NER shield",
-        "Zero AI hallucination constraints"
+        "LangChain splits long documents",
+        "Gemini-generated IPC ➔ BNS mapping",
+        "Person names restored after conversion",
+        "Output needs legal review"
       ],
       icon: <Cpu className="w-5 h-5 text-secondary" />,
     },
     {
       title: "ASYNC PIPELINE",
-      subtitle: "Massive Scale",
+      subtitle: "Background Jobs",
       features: [
-        "Redis + BullMQ background analysis",
-        "10,000+ concurrent user support",
-        "Decoupled event-driven scaling",
-        "Zero-latency processing"
+        "Redis + BullMQ background conversion",
+        "Rate-limited uploads and sign-in",
+        "Worker runs apart from the API",
+        "Redis Pub/Sub progress events"
       ],
       icon: <Share2 className="w-5 h-5 text-primary" />,
     },
     {
-      title: "EPHEMERAL S3",
-      subtitle: "Secure Storage",
+      title: "S3 STORAGE",
+      subtitle: "File Storage",
       features: [
-        "AWS S3 encrypted vaulting",
-        "Auto-expiry file deletion",
-        "Zero-retention data privacy",
-        "AES-256 binary encryption"
+        "Original and converted PDFs kept",
+        "No automatic file deletion",
+        "PDF uploads only, up to 50 MB",
+        "S3 default encryption at rest"
       ],
       icon: <Database className="w-5 h-5 text-secondary" />,
     },
@@ -93,7 +93,7 @@ const Architecture = () => {
             Built For <br /> The Bench.
           </h2>
           <p className="font-inter text-base text-onSurface/40 max-w-lg leading-relaxed">
-            LexShift uses a **decoupled, hybrid architecture** to manage complex legal statutory mapping at massive, enterprise-grade scale.
+            LexShift runs conversion in a background worker, so uploads return right away while Google Gemini converts the document.
           </p>
         </div>
 
@@ -136,13 +136,13 @@ const Architecture = () => {
           <div className="lg:col-span-4 flex flex-col gap-6">
             <div className="glass p-10 border-primary/20 bg-primary/5 space-y-8">
               <h4 className="font-rubik text-xs font-black uppercase tracking-[0.4em] text-primary">
-                Engineering Proof
+                Engineering Facts
               </h4>
               <div className="space-y-8">
                 {[
-                  { label: "Request Latency", value: "< 250ms", detail: "Global Edge Sync" },
-                  { label: "Statutory Accuracy", value: "99.98%", detail: "NLP Verified" },
-                  { label: "Max Concurrent", value: "10K+", detail: "Redis Queue" }
+                  { label: "Max PDF Size", value: "50 MB", detail: "PDF Only" },
+                  { label: "Upload Limit", value: "10/hr", detail: "Per IP Address" },
+                  { label: "Code Expiry", value: "5 min", detail: "Emailed One-Time Code" }
                 ].map((metric, i) => (
                   <div key={i} className="space-y-1">
                     <div className="flex justify-between items-end">
@@ -158,11 +158,11 @@ const Architecture = () => {
 
             <div className="glass p-10 border-white/5 bg-white/5 space-y-4">
               <p className="font-inter text-[10px] text-onSurface/40 leading-relaxed italic">
-                "Our decoupled architecture ensures that judge-level accuracy is maintained even during peak statutory transition cycles."
+                The IPC to BNS mapping comes from an AI model and is not checked against an official table. Have the result reviewed.
               </p>
               <div className="flex items-center gap-3">
                 <div className="w-8 h-px bg-primary" />
-                <span className="text-[9px] font-rubik font-black uppercase tracking-widest text-primary">Technical Lead</span>
+                <span className="text-[9px] font-rubik font-black uppercase tracking-widest text-primary">Please Note</span>
               </div>
             </div>
           </div>

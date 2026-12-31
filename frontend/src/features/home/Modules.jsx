@@ -36,10 +36,10 @@ const Modules = () => {
       subtitle: "For Researchers & Litigators",
       icon: <Scale className="w-8 h-8 text-primary" />,
       features: [
-        "Master the IPC ➔ BNS transition",
-        "Context-sensitive case-law mapping",
-        "Automated drafting support",
-        "Precedent analysis engine"
+        "Convert IPC references to BNS",
+        "Scanned PDFs read by Gemini",
+        "Output as a formatted PDF",
+        "Results need your legal review"
       ],
       accent: "border-primary/20"
     },
@@ -48,10 +48,10 @@ const Modules = () => {
       subtitle: "For Judiciary Professionals",
       icon: <Gavel className="w-8 h-8 text-secondary" />,
       features: [
-        "High-speed statutory mapping",
-        "Massive case backlog management",
-        "Statutory correlation verification",
-        "Built-in judicial reference check"
+        "AI-generated statutory mapping",
+        "One PDF per upload, up to 50 MB",
+        "Check sections against the Act",
+        "No official-table check built in"
       ],
       accent: "border-secondary/20"
     },
@@ -60,10 +60,10 @@ const Modules = () => {
       subtitle: "For Legal Organizations",
       icon: <Briefcase className="w-8 h-8 text-primary" />,
       features: [
-        "Enterprise-grade conversion APIs",
-        "Batch document processing at scale",
-        "Team collaboration workflows",
-        "Audit-ready security logs"
+        "Background conversion queue",
+        "Long documents split into parts",
+        "Live progress for each upload",
+        "Password or Google sign-in"
       ],
       accent: "border-primary/20"
     },
@@ -84,7 +84,7 @@ const Modules = () => {
             Tailored For <br /> Authority.
           </h2>
           <p className="font-inter text-base text-onSurface/40 leading-relaxed max-w-lg">
-            LexShift provides specialized toolsets for the three pillars of the legal community, engineered for high-stakes accuracy.
+            One IPC to BNS conversion for researchers, judiciary and firms. Have the output reviewed before you rely on it.
           </p>
         </div>
 
@@ -100,7 +100,7 @@ const Modules = () => {
                   </div>
                   <div className="text-right">
                     <span className="block font-rubik text-xs font-black text-primary opacity-40 uppercase tracking-widest">Version</span>
-                    <span className="font-inter text-[10px] font-bold text-white/20">V1.2.0</span>
+                    <span className="font-inter text-[10px] font-bold text-white/20">V1.0.0</span>
                   </div>
                 </div>
 
@@ -130,12 +130,12 @@ const Modules = () => {
               <div className="space-y-8 pt-8">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="p-4 bg-white/5 rounded-xl border border-white/5">
-                    <span className="block text-[8px] font-black text-white/20 uppercase tracking-widest mb-1">Reliability</span>
-                    <span className="text-xs font-rubik font-black text-white">99.9%</span>
+                    <span className="block text-[8px] font-black text-white/20 uppercase tracking-widest mb-1">Input</span>
+                    <span className="text-xs font-rubik font-black text-white">PDF</span>
                   </div>
                   <div className="p-4 bg-white/5 rounded-xl border border-white/5">
-                    <span className="block text-[8px] font-black text-white/20 uppercase tracking-widest mb-1">Uptime</span>
-                    <span className="text-xs font-rubik font-black text-white">24/7</span>
+                    <span className="block text-[8px] font-black text-white/20 uppercase tracking-widest mb-1">Output</span>
+                    <span className="text-xs font-rubik font-black text-white">PDF</span>
                   </div>
                 </div>
 

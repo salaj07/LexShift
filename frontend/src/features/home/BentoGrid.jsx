@@ -5,7 +5,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Shield, Search, FileText, Zap, Lock } from "lucide-react";
+import { Activity, Search, FileText, Zap, Lock } from "lucide-react";
 
 const BentoGrid = () => {
   const sectionRef = useRef(null);
@@ -85,44 +85,44 @@ const BentoGrid = () => {
   const features = [
     {
       title: "IPC TO BNS",
-      desc: "Instant mapping of legacy laws to the new Bharatiya Nyaya Sanhita with context-aware logic.",
-      detail: "NER-DRIVEN MAPPING",
+      desc: "Gemini maps IPC references to Bharatiya Nyaya Sanhita sections. Have a lawyer check them.",
+      detail: "GEMINI-DRIVEN MAPPING",
       icon: <FileText className="w-6 h-6 text-primary" />,
       className:
         "md:col-span-2 md:row-span-1 bg-gradient-to-br from-white/10 to-transparent",
     },
     {
-      title: "CASE SEARCH",
-      desc: "AI-powered semantic search across 10M+ precedents.",
-      detail: "VECTOR DB SYNC",
+      title: "SCANNED PDFS",
+      desc: "Gemini reads the text from image-only PDFs.",
+      detail: "GEMINI VISION",
       icon: <Search className="w-6 h-6 text-secondary" />,
       className: "md:col-span-1 md:row-span-1",
     },
     {
-      title: "PRIVACY VAULT",
-      desc: "End-to-end AES-256 encryption. Zero-retention protocol.",
-      detail: "SOC2 COMPLIANT",
+      title: "ACCOUNT ACCESS",
+      desc: "Password or Google sign-in with an emailed one-time code. Passwords are hashed.",
+      detail: "HTTPONLY COOKIES",
       icon: <Lock className="w-6 h-6 text-primary" />,
       className: "md:col-span-1 md:row-span-2 bg-primary/5",
     },
     {
-      title: "FAST ANALYSIS",
-      desc: "100+ page judgment summaries delivered in < 1.2s.",
-      detail: "LLM TURBO",
+      title: "LONG DOCUMENTS",
+      desc: "Long files are split into parts with LangChain.",
+      detail: "LANGCHAIN",
       icon: <Zap className="w-6 h-6 text-yellow-400" />,
       className: "md:col-span-1 md:row-span-1",
     },
     {
-      title: "ZERO LOGS",
-      desc: "Ephemeral processing cycles for maximum sensitivity.",
-      detail: "RAM-ONLY EXECUTION",
-      icon: <Shield className="w-6 h-6 text-green-400" />,
+      title: "LIVE PROGRESS",
+      desc: "Each processing stage reaches your browser live.",
+      detail: "SOCKET.IO",
+      icon: <Activity className="w-6 h-6 text-green-400" />,
       className: "md:col-span-1 md:row-span-1",
     },
     {
-      title: "BATCH PROCESS",
-      desc: "Concurrent processing of 500+ legal files.",
-      detail: "BULLMQ CLUSTER",
+      title: "BACKGROUND QUEUE",
+      desc: "Uploads return at once while a worker converts.",
+      detail: "BULLMQ + REDIS",
       icon: <FileText className="w-6 h-6 text-primary" />,
       className: "md:col-span-1 md:row-span-1",
     },
@@ -143,8 +143,8 @@ const BentoGrid = () => {
         </div>
 
         <p className="font-inter text-xs md:text-sm text-onSurface/40 max-w-sm leading-relaxed">
-          LexShift uses a high-density processing aggregate to manage every
-          facet of the statutory transition.
+          LexShift takes a PDF, converts its IPC references with Google Gemini
+          and returns a new PDF.
         </p>
       </div>
 
