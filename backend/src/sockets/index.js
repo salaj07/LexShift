@@ -67,9 +67,10 @@ const initializeSockets = (httpServer) => {
   io.engine.use(cookieParser());
   io.use((socket, next) => {
     try {
-      const { id } = jwt.verify(socket.request.cookies.token, process.env.JWT_SECRET);
+      const { id, exp } = jwt.verify(socket.request.cookies.token, process.env.JWT_SECRET);
       if (!id) throw new Error('token has no user id');
       socket.data.userId = String(id);
+      socket.data.expiresAt = exp * 1000;
       next();
     } catch (error) {
       logger.warn(`Socket auth failed: ${error.message}`);
@@ -86,8 +87,12 @@ const initializeSockets = (httpServer) => {
     socket.join(socket.data.userId);
     logger.info(`User ${socket.data.userId} joined private room`);
 
+    // The token is only checked on connect, so end the socket when it expires
+    const expiry = setTimeout(() => socket.disconnect(true), socket.data.expiresAt - Date.now());
+
     // Log when user disconnects
     socket.on('disconnect', () => {
+      clearTimeout(expiry);
       logger.info(`Socket disconnected: ${socket.id}`);
     });
   });

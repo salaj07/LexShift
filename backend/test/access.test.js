@@ -4,6 +4,8 @@
 const { test, after } = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
+const express = require('express');
+const cookieParser = require('cookie-parser');
 const { EventEmitter } = require('node:events');
 const jwt = require('jsonwebtoken');
 const { Types, isObjectIdOrHexString } = require('mongoose');
@@ -53,6 +55,7 @@ stub('../src/models/document.model', {
   findOne: (filter) => query(filter),
 });
 stub('../src/services/storage/s3.service.storage', {
+  upload: { single: () => (req, res, next) => next() },
   s3: {
     send: async (command) => {
       s3Calls.push(command);
@@ -105,6 +108,21 @@ for (const [name, userId, docId] of [
   });
 }
 
+test('every document route answers 401 when signed out', { timeout: 5000 }, async (t) => {
+  const app = express().use(cookieParser()).use('/docs', require('../src/routes/doc.routes'));
+  const api = app.listen(0, '127.0.0.1');
+  t.after(() => api.close());
+  await new Promise((resolve) => api.once('listening', resolve));
+
+  for (const [method, path] of [['POST', 'upload'], ['GET', `status/${doc._id}`], ['GET', `result/${doc._id}`]]) {
+    for (const cookie of ['', 'token=junk']) {
+      const url = `http://127.0.0.1:${api.address().port}/docs/${path}`;
+      const res = await fetch(url, { method, headers: { cookie } });
+      assert.equal(res.status, 401, `${method} /${path} with cookie "${cookie}"`);
+    }
+  }
+});
+
 // ── Sockets ──────────────────────────────────────────────────────────────────
 
 const server = http.createServer();
@@ -112,8 +130,8 @@ initializeSockets(server);
 const listening = new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 after(() => getIO().close());
 
-const cookieFor = (id, secret = process.env.JWT_SECRET) =>
-  `token=${jwt.sign({ id: id.toString() }, secret)}`;
+const cookieFor = (id, secret = process.env.JWT_SECRET, expiresIn = '7d') =>
+  `token=${jwt.sign({ id: id.toString() }, secret, { expiresIn })}`;
 
 // Minimal Socket.IO client. Resolves once the engine session is open and the
 // namespace CONNECT packet has been sent; next() returns one packet at a time.
@@ -190,6 +208,12 @@ for (const transport of ['polling', 'websocket']) {
     const event = await client.next();
     await client.close();
     assert.equal(event, '42["progressUpdate",{"docId":"alices-doc","status":"Completed"}]');
+  });
+
+  test(`${transport}: the socket is closed when the token expires`, { timeout: 5000 }, async () => {
+    const client = await open(transport, { cookie: cookieFor(alice, undefined, 2) });
+    assert.match(await client.next(), /^40/);
+    assert.match(await client.next(), /^(1|41|closed)$/);
   });
 
   test(`${transport}: another web origin is refused despite a valid cookie`, { timeout: 5000 }, async () => {

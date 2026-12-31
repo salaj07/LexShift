@@ -19,8 +19,11 @@ import Architecture from './Architecture';
 import Stats from './Stats';
 import FinalCTA from './FinalCTA';
 import Footer from '../../components/shared/Footer';
+import useAuthStore from '../auth/store/authStore';
 
 const Home = () => {
+  const userId = useAuthStore((s) => s.user?._id || s.user?.id);
+
   return (
     <div className="flex flex-col w-full overflow-x-hidden bg-background">
       
@@ -31,7 +34,8 @@ const Home = () => {
 
       {/* 2. CORE ENGINE (Stacking Layer 1) */}
       <div className="relative sticky top-0 z-20 w-full min-h-screen bg-[#0f0f1a] shadow-[0_-50px_100px_rgba(0,0,0,0.8)] flex items-center justify-center">
-        <Converter />
+        {/* Remounts when the user changes, so logging out closes the socket and clears the job */}
+        <Converter key={userId} />
       </div>
 
       {/* 3. PROFESSIONAL MODULES (Stacking Layer 2) */}

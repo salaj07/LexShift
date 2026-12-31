@@ -124,6 +124,8 @@ EMAIL_PASS=your_app_password
 
 Keep `PORT` at 3000. The frontend calls `http://localhost:3000` directly.
 
+`CLIENT_URL` must match the address you open the frontend at exactly, with no slash at the end. Live progress is refused for any other address.
+
 ### 3. Start the three processes
 
 Run each one in its own terminal, from the repo root:
@@ -171,14 +173,16 @@ Then open http://localhost:5173.
 
 ### Socket.IO events
 
+The server reads the login cookie when the socket connects and sends each user only their own updates.
+
 | Direction | Event | Payload |
 |---|---|---|
-| Browser to server | `joinRoom` | user ID |
 | Server to browser | `progressUpdate` | `{ docId, status }` |
 
 ## Security
 
 - Sessions use a JWT that lasts 7 days, stored in an `httpOnly` cookie.
+- Users can only check, download and get live progress for their own documents.
 - Passwords and one-time codes are hashed with bcrypt. Codes expire after 5 minutes.
 - Only PDF uploads are accepted, and files stream to S3 without being written to the server's disk.
 - Helmet sets security headers. Its content security policy is on only when `NODE_ENV=production`.
@@ -222,4 +226,4 @@ LexShift/
 - **It runs on localhost only.** The API address, the allowed CORS origin and the Google sign-in redirect are fixed in the code.
 - **Long documents can repeat some text.** Chunks overlap by up to 400 characters, and the overlap is not removed when the parts are joined.
 - **Poor scans** may not be read accurately.
-- **There are no automated tests yet.**
+- **Automated tests cover document access only.** Run them with `npm test` in `backend/`. They need no database, Redis or AWS.
