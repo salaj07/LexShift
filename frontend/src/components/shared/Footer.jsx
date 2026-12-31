@@ -9,7 +9,7 @@
  */
 
 import React from 'react';
-import { ShieldCheck } from 'lucide-react';
+import { Send } from 'lucide-react';
 
 const Footer = () => {
   return (
@@ -28,7 +28,7 @@ const Footer = () => {
           </div>
           <p className="font-inter text-sm text-onSurface/40 leading-relaxed">
             The next generation of AI-powered legal document conversion. 
-            Bridging the gap between legacy IPC and the future of BNS with 10,000+ concurrent user capability.
+            Bridging legacy IPC and the new BNS with Google Gemini. Have results reviewed before use.
           </p>
           
           <div className="flex flex-col space-y-4">
@@ -58,8 +58,8 @@ const Footer = () => {
             <h4 className="font-rubik font-black uppercase tracking-widest text-white/80">Platform</h4>
             <ul className="space-y-3 text-onSurface/40 font-medium font-inter">
               <li className="hover:text-primary transition-colors cursor-pointer">Bento Features</li>
-              <li className="hover:text-primary transition-colors cursor-pointer">Case Search</li>
-              <li className="hover:text-primary transition-colors cursor-pointer">API Access</li>
+              <li className="hover:text-primary transition-colors cursor-pointer">Scanned PDFs</li>
+              <li className="hover:text-primary transition-colors cursor-pointer">Live Progress</li>
             </ul>
           </div>
           <div className="flex flex-col space-y-4">
@@ -72,12 +72,12 @@ const Footer = () => {
           </div>
           <div className="hidden md:flex flex-col space-y-4">
             <div className="glass p-6 rounded-2xl flex flex-col items-center text-center space-y-3 border-white/5">
-              <ShieldCheck className="w-8 h-8 text-primary" />
+              <Send className="w-8 h-8 text-primary" />
               <span className="font-rubik text-[10px] font-black uppercase tracking-[0.2em] text-white/60">
-                Privacy Locked
+                Please Note
               </span>
               <p className="text-[10px] text-white/20 uppercase tracking-widest leading-normal">
-                End-to-End <br /> Encryption Active
+                Sent To <br /> Google Gemini
               </p>
             </div>
           </div>
@@ -86,9 +86,9 @@ const Footer = () => {
 
       {/* Sub-Footer: Copyright */}
       <div className="mt-32 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-rubik uppercase tracking-[0.3em] text-white/10 font-black">
-        <span>© 2026 LexShift. IEEE 830 Standard Architecture.</span>
+        <span>© 2026 LexShift. IPC To BNS Conversion.</span>
         <div className="flex gap-8">
-          <span className="hover:text-white transition-colors cursor-pointer">Security</span>
+          <span className="hover:text-white transition-colors cursor-pointer">Sign-In</span>
           <span className="hover:text-white transition-colors cursor-pointer">Status</span>
         </div>
       </div>

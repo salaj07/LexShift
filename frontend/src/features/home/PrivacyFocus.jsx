@@ -7,7 +7,7 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ShieldCheck, EyeOff, Trash2, Zap } from 'lucide-react';
+import { UserCheck, Send, Database, Zap } from 'lucide-react';
 
 const PrivacyFocus = () => {
   const containerRef = useRef(null);
@@ -32,18 +32,18 @@ const PrivacyFocus = () => {
 
   const points = [
     {
-      title: "LOCAL PII SCRUBBING",
-      desc: "Client names, locations, and sensitive case details are masked locally before AI processing.",
-      icon: <EyeOff className="w-6 h-6 text-primary" />,
+      title: "SENT TO GEMINI",
+      desc: "The full text, real names included, goes to Google Gemini. Scanned PDFs are sent as whole files.",
+      icon: <Send className="w-6 h-6 text-primary" />,
     },
     {
-      title: "EPHEMERAL PROCESSING",
-      desc: "All converted documents are auto-deleted from our temporary vault immediately after download.",
-      icon: <Trash2 className="w-6 h-6 text-secondary" />,
+      title: "STORED IN AWS S3",
+      desc: "Original and converted PDFs are kept in AWS S3. Nothing in the app deletes them after download.",
+      icon: <Database className="w-6 h-6 text-secondary" />,
     },
     {
-      title: "95% ACCURACY",
-      desc: "Statutory mapping is validated against official IPC-BNS frameworks with context awareness.",
+      title: "LEGAL REVIEW",
+      desc: "The IPC to BNS mapping comes from an AI model and is not checked against an official table.",
       icon: <Zap className="w-6 h-6 text-primary" />,
     },
   ];
@@ -58,13 +58,13 @@ const PrivacyFocus = () => {
         {/* Section Header */}
         <div className="flex flex-col items-center text-center space-y-6 max-w-2xl w-full">
           <span className="font-rubik text-[10px] font-black uppercase tracking-[1em] text-primary">
-            SECURITY STANDARDS
+            DATA HANDLING
           </span>
           <h2 className="font-rubik text-5xl md:text-7xl font-black uppercase text-white leading-tight">
-            Privacy First <br /> Architecture.
+            Where Your <br /> Data Goes.
           </h2>
           <p className="font-inter text-base text-onSurface/40 leading-relaxed">
-            LexShift is engineered to be a **non-custodial system**—we convert your data without ever 'owning' it or exposing it to 3rd party AI unmasked.
+            LexShift converts your documents with Google Gemini, a third-party AI, and keeps the PDFs in AWS S3. Upload only files you may share.
           </p>
         </div>
 
@@ -94,12 +94,12 @@ const PrivacyFocus = () => {
           <div className="lg:col-span-5">
             <div className="privacy-card glass p-12 border-primary/20 bg-primary/5 space-y-12 h-full flex flex-col justify-between">
               <h4 className="font-rubik text-xs font-black uppercase tracking-[0.4em] text-primary">
-                PII Tokenization Protocol
+                Name Placeholder Step
               </h4>
 
               <div className="space-y-8 flex-1 flex flex-col justify-center">
                 <div className="space-y-3">
-                  <span className="text-[10px] text-white/20 font-black tracking-widest uppercase">Input:</span>
+                  <span className="text-[10px] text-white/20 font-black tracking-widest uppercase">Sent To Gemini:</span>
                   <div className="text-[14px] text-white/60 font-mono bg-white/5 p-4 rounded border border-white/5">
                     CLIENT NAME: RAHUL SHARMA <br />
                     LOCATION: PUNE, MAHARASHTRA
@@ -111,21 +111,21 @@ const PrivacyFocus = () => {
                 </div>
 
                 <div className="space-y-3">
-                  <span className="text-[10px] text-white/20 font-black tracking-widest uppercase">Scrubbed Aggregate:</span>
+                  <span className="text-[10px] text-white/20 font-black tracking-widest uppercase">Gemini Placeholders:</span>
                   <div className="text-[14px] text-primary font-mono font-black border border-primary/50 p-4 rounded bg-primary/10 shadow-[0_0_50px_rgba(var(--primary-rgb),0.1)]">
                     CLIENT: [PERSON_1] <br />
-                    LOCATION: [LOCATION_1]
+                    LOCATION: PUNE, MAHARASHTRA
                   </div>
                 </div>
               </div>
 
               <div className="pt-8 border-t border-white/5 flex items-center gap-4">
                 <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center">
-                  <ShieldCheck className="w-5 h-5 text-primary" />
+                  <UserCheck className="w-5 h-5 text-primary" />
                 </div>
                 <div className="space-y-1">
-                  <span className="block text-[10px] font-black font-rubik text-white uppercase tracking-widest leading-none">AES-256 Vault Initialized</span>
-                  <span className="block text-[9px] font-inter text-onSurface/30">Zero-Retention ephemeral storage active.</span>
+                  <span className="block text-[10px] font-black font-rubik text-white uppercase tracking-widest leading-none">Names Restored In Output</span>
+                  <span className="block text-[9px] font-inter text-onSurface/30">Placeholders do not hide names from Google.</span>
                 </div>
               </div>
             </div>

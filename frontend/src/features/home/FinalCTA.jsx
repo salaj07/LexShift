@@ -42,7 +42,7 @@ const FinalCTA = () => {
                 Scale Your <br /> Reality.
               </h2>
               <p className="font-inter text-base md:text-lg text-onSurface/40 max-w-lg leading-relaxed">
-                Stop mapping legacy laws manually. Launch your case into the next generation of legal intelligence today.
+                Stop mapping legacy laws by hand. Let Gemini draft the conversion, then have a legal professional check it.
               </p>
               
               {/* CTA Button */}
@@ -81,7 +81,7 @@ const FinalCTA = () => {
 
               <div className="flex flex-col gap-6">
                  <p className="font-inter text-[11px] text-onSurface/30 leading-relaxed italic">
-                    "We are building LexShift to be the definitive bridge between the old IPC and the new BNS reality—architected for speed, security, and absolute statutory accuracy."
+                    "We are building LexShift to be a bridge between the old IPC and the new BNS reality, with AI doing the first pass and legal review doing the rest."
                  </p>
                  <div className="w-full h-px bg-white/5" />
                  <span className="text-[9px] font-rubik font-black uppercase tracking-[0.4em] text-white/20">The LexShift Engine Group</span>
